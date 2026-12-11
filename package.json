@@ -1,0 +1,26 @@
+{
+  "name": "my-slack-bot",
+  "version": "1.0.0",
+  "description": "My slack bot",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ijesekah/Slack-bot-Louisa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ijesekah/Slack-bot-Louisa/issues"
+  },
+  "homepage": "https://github.com/Ijesekah/Slack-bot-Louisa#readme",
+  "dependencies": {
+    "@slack/bolt": "^5.2.0",
+    "axios": "^1.22.0",
+    "dotenv": "^18.0.10"
+  }
+}
