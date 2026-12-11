@@ -30,7 +30,8 @@ app.command("/louisa-help", async ({ ack, respond }) => {
 /louisa-joke -  Get a random joke
 /louisa-pandafact - Shows a random panda fact
 /louisa-birdfact - Shows a random bird fact
-/louisa-catfact - Shows a random cat fact`
+/louisa-catfact - Shows a random cat fact
+/louisa-weather - Show weather of locationinput`
 
   });
 });
@@ -114,6 +115,44 @@ app.command("/louisa-birdfact",async({ack, respond})=>{
     awaitrespond({ text:"Failed to fetch bird facts"});
   }
 });
+
+//weather command
+app.command("/louisa-weather", async ({ack, respond, command}) => {
+  await ack();
+
+  try{
+    const city = command.text || "Burlington";
+    const geo = await axios.get("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json");
+
+    if(!geo.data.results || geo.data.results.length === 0) {
+      await respond("Sorry I cant find your '" + city + "'. Try another city!");
+      return;
+    }
+    const place = geo.data.results[0];
+    const lat = place.latitude;
+    const lon = place.longitude;
+    const realName = place.name + ", " + place.country;
+
+    const response = await axios.get("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m");
+    const current = response.data.current;
+    const temp = current.temperature_2m;
+    const humidity = current.relative_humidity_2m;
+    const wind = current.wind_speed_10m;
+
+    let condition ="Cloudy";
+    if(current.weather_code === 0) condition = "Clear Sky";
+    if(current.weather_code === 1) condition ="Mostly Clear;"
+    if(current.weather_code === 2) condition = "Partly Cloudy";
+    if(current.weather_code === 3) condition = "Overcast";
+    if(current.weather_code >= 51 && current.weather_code <= 67) condition ="Rainy";
+    if(current.weather_code >= 71 && current.weather_code <= 77) condition = "Thunderstorm";
+
+    await respond("Weather for "+ realName.toUpperCase() + "\n\nCondition:" + condition + "\nTemperature:" + temp +"C\nHumidity:" + humidity + "%\nWind:" + wind + "km/h" );
+  } catch (err) {
+    await respond ("Weather is down try again");
+  }
+});
+
 (async () => {
   await app.start();
   console.log("bot is running!");
