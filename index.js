@@ -1,3 +1,4 @@
+const axios = require("axios")
 require("dotenv").config();
 
 const { App } = require("@slack/bolt");
@@ -26,18 +27,54 @@ app.command("/louisa-help", async ({ ack, respond }) => {
     text:
 `Available Commands:
 /louisa-ping - Check bot latency
-/louisa-animalsfact - Shows a random animal fact`
+/louisa-hello
+/louisa-pandafact - Shows a random panda fact
+/louisa-birdfact - Shows a random bird fact
+/louisa-catfact - Shows a random cat fact`
   });
 });
 
-app.command("/louisa-animalsfact",async({ack, respond})=>{
+app.command("/louisa-hello", async ({ ack, respond, command }) =>{
+  await ack();
+
+  const who = command.text;
+  if(!who) {
+    await respond(`Hello <@${command.user_id}>! How are you doing today?`);
+  } else {
+    await respond(`Hello ${who} <@${command.user_id}>! says hi!`);
+  }
+});
+
+app.command("/louisa-catfact", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://catfact.ninja/fact");
+    await respond({ text: `Cat Fact:\n${response.data.fact}` });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a cat fact." });
+  }
+});
+
+app.command("/louisa-pandafact",async({ack, respond})=>{
   await ack();
 
   try{
-    const response = await axios.get("")
-    await respond({ text: 'animalsfact:\n${response.data.fact}' });
+    const response = await axios.get("https://some-api.com/animal/panda");
+    await respond({ text: `Panda Fact:\n${response.data.fact}` });
   } catch (err) {
-    await respond({ text:"Failed to fetch animals facts"});
+    await respond({ text:"Failed to fetch pandas facts"});
+  }
+});
+
+app.command("/louisa-birdfact",async({ack, respond})=>{
+  await ack();
+
+  try{
+    const response = await axios.get("https://some-api.com/animal/bird");
+    await respond({ text:`Bird Fact:\n${response.data.fact}`});
+  } catch (err) {
+    awaitrespond({ text:"Failed to fetch bird facts"});
   }
 });
 
