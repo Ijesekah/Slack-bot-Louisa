@@ -31,7 +31,8 @@ app.command("/louisa-help", async ({ ack, respond }) => {
 /louisa-pandafact - Shows a random panda fact
 /louisa-birdfact - Shows a random bird fact
 /louisa-catfact - Shows a random cat fact
-/louisa-weather - Show weather of locationinput`
+/louisa-weather - Show weather of locationinput
+Note-When using the "/louisa-weather" commandput your city in in a plain text.Do not add any quotes.`
 
   });
 });
